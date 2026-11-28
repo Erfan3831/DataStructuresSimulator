@@ -13,7 +13,6 @@
     <Folder Include="Documentation\" />
     <Folder Include="UI\" />
     <Folder Include="Tests\" />
-    <Folder Include="PrintSystem\" />
   </ItemGroup>
 
 </Project>
