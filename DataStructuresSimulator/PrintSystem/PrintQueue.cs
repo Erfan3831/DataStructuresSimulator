@@ -1,5 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
+
 
 
 namespace DataStructuresSimulator.PrintSystem
@@ -9,7 +9,7 @@ namespace DataStructuresSimulator.PrintSystem
         // Node class for Linked List
         private class Node
         {
-            public PrintRequest Data { get; set; }
+            public PrintRequest Data { get; }
 
             public Node? Next { get; set; }
 
@@ -129,6 +129,14 @@ namespace DataStructuresSimulator.PrintSystem
             }
 
             return requests;
+        }
+
+        // Remove all requests from the queue
+        public void Clear()
+        {
+            head = null;
+            tail = null;
+            Count = 0;
         }
     }
 }
