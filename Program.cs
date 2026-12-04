@@ -29,9 +29,9 @@ while (true)
             Console.WriteLine("Queue is full");
         }
     }
-    else if (command == "PROCESS")
+    else if (command == "PROCESS" && parts.Length == 1)
     {
-        PrintRequest result = queue.Dequeue();
+        PrintRequest? result = queue.Dequeue();
         if (result == null)
         {
             Console.WriteLine("Queue is empty");
