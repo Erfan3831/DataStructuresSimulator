@@ -1,4 +1,6 @@
-﻿using DataStructuresSimulator.PrintSystem;
+﻿using DataStructuresSimulator.BrowserSystem;
+using DataStructuresSimulator.PrintSystem;
+
 using System;
 
 
@@ -7,10 +9,14 @@ namespace DataStructuresSimulator.Menus
     public class MainMenu
     {
         private readonly PrintManager _printManager;
+        private readonly BrowserManager _browserManager;
 
-        public MainMenu(PrintManager printManager)
+        public MainMenu(
+            PrintManager printManager,
+            BrowserManager browserManager)
         {
             _printManager = printManager;
+            _browserManager = browserManager;
         }
 
         private int ShowMenu()
@@ -56,10 +62,13 @@ namespace DataStructuresSimulator.Menus
                         }
 
                     case 2:
-                        Console.WriteLine(
-                            "Browser History is not connected yet."
-                        );
-                        break;
+                        {
+                            BrowserMenu browserMenu =
+                                new BrowserMenu(_browserManager);
+
+                            browserMenu.Run();
+                            break;
+                        }
 
                     case 0:
                         isRunning = false;
