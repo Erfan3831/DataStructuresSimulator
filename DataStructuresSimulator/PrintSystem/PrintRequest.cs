@@ -11,6 +11,8 @@ class PrintRequest
             throw new ArgumentException("File name is empty");
         if (pages <= 0)
             throw new ArgumentException("Pages must be positive");
+        if (priority < 0)
+            throw new ArgumentException("Priority cannot be negative");
 
         FileName = fileName;
         Pages = pages;
