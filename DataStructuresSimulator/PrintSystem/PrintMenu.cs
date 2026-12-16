@@ -27,7 +27,7 @@ static class PrintMenu
                 }
 
                 int priority = 0;
-                if (parts.Length == 4 && !int.TryParse(parts[3], out priority))
+                if (parts.Length == 4 && (!int.TryParse(parts[3], out priority) || priority < 0))
                 {
                     Console.WriteLine("Invalid priority");
                     continue;
@@ -38,6 +38,10 @@ static class PrintMenu
                     Console.WriteLine($"Added {request.FileName} to print queue");
                 else
                     Console.WriteLine("Queue is full");
+            }
+            else if (command == "PRINT")
+            {
+                Console.WriteLine("Usage: PRINT <fileName> <pages> [priority]");
             }
             else if (command == "PROCESS")
             {
