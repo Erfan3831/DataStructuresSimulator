@@ -1,12 +1,14 @@
 class PrintQueue
 {
-    PrintRequest?[] requests = new PrintRequest?[5];
-    int count = 0;
+    private PrintRequest?[] requests = new PrintRequest?[5];
+    private int count = 0;
 
     public bool Enqueue(PrintRequest request)
     {
         if (request == null || count == requests.Length)
+        {
             return false;
+        }
 
         int i = count;
         while (i > 0 && requests[i - 1]!.Priority < request.Priority)
