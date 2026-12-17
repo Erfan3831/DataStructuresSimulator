@@ -14,5 +14,9 @@
     <Folder Include="UI\" />
     <Folder Include="Tests\" />
   </ItemGroup>
+    <ItemGroup>
+	    <Compile Remove="DataStructuresSimulator.GUI\**\*.cs" />
+	    <EmbeddedResource Remove="DataStructuresSimulator.GUI\**\*.resx" />
+    </ItemGroup>
 
 </Project>
